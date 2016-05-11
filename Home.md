@@ -1,7 +1,7 @@
-Welcome to the IOS_M_SDK_1.2.0 wiki!
+Welcome to the IOS_M_SDK_1.3.0 wiki!
 ###Mobvista SDk M
 
-###V1.2.0
+###V1.3.0
 
 The "M" version of MobvistaSDK.
     
