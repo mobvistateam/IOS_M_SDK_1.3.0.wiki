@@ -18,6 +18,9 @@ The "M" version of MobvistaSDK.
 ## 接入前的准备
 * 1.导入MVSDK.framework到项目工程中
 * 2.添加依赖的系统库，如下：
+* CoreGraphics.framework
+* Foundation.framework
+* UIKit.framework
 * libsqlite3.tbd (在Xccode7以下是libsqlite3.dylib)
 * libz.tbd (在Xcode7以下是libz.dylib)
 * AdSupport.framwork
@@ -28,18 +31,17 @@ The "M" version of MobvistaSDK.
 * MobileCoreServices.framework
 * Accelerate.framework
 * SystemConfiguration.framework
+**FaceBook需要特殊添加的**
 * FBAudienceNetwork.framework （如果不需要展示Facebook广告可不添加）
 * CoreMotion.framework（如果不需要展示Facebook广告可不添加）
 * AVFoundation.framework（如果不需要展示Facebook广告可不添加）
 * CoreMedia.framework（如果不需要展示Facebook广告可不添加）
-
-* CoreMedia.framework（如果不需要展示Facebook广告可不添加）
-* CoreMedia.framework（如果不需要展示Facebook广告可不添加）
-* CoreMedia.framework（如果不需要展示Facebook广告可不添加）
-* CoreMedia.framework（如果不需要展示Facebook广告可不添加）
-* CoreMedia.framework（如果不需要展示Facebook广告可不添加）
-* CoreMedia.framework（如果不需要展示Facebook广告可不添加）
-* CoreMedia.framework（如果不需要展示Facebook广告可不添加）
+**NataiveX需要特殊添加的**
+* MediaPlayer.framework（如果不需要展示NativeX广告可不添加）
+* MessageUI.framework（如果不需要展示NativeX广告可不添加）
+* CoreMedia.framework（如果不需要展示NativeX广告可不添加）
+**Applovin需要特殊添加的**
+* CoreMedia.framework（如果不需要展示NativeX广告可不添加）
 
 **注：Facebook广告集成教程：https://developers.facebook.com/docs/audience-network/getting-started?locale=zh_CN**
 
@@ -194,3 +196,36 @@ MVWallAdManager *adManager = [[MVWallAdManager alloc] initWithUnitID:unitid_wall
 * @property (nonatomic, assign) MVAdSourceType type;//广告来源
 * @property (nonatomic, assign) double      timestamp;//时间戳
 * @property (nonatomic,assign) MVAdTemplateType dataTemplate;//广告的模板信息
+
+## RewardVideo接入方法
+* 1.确保SDK已经初始化。
+* 2.`#import <MVSDK/MVRewardAdManager.h> #import <MVSDK/MVRewardAdInfo.h>`
+* 3.初始化MVRewardAdManager,使用`+ (nonnull instancetype)sharedInstance`
+* 4.可以通过MVRewardAdManager的`- (void)loadVideo:(nonnull NSString *)unitId delegate:(nullable id <MVRewardAdLoadDelegate>)delegate;`方法来请求视频广告。
+* 5.通过MVRewardAdManager的`- (BOOL)isVideoReadyToPlay:(nonnull NSString *)unitId;`的方法去判断视频广告是否已经下载成功，如果返回成功，请使用`- (void)showVideo:(nonnull NSString *)unitId withRewardId:(nonnull NSString *)rewardId delegate:(nullable id <MVRewardAdShowDelegate>)delegate viewController:(nonnull UIViewController*)viewController;`展示视频广告，如果返回失败，就放弃这次视频展示机会。
+* 6.可以通过MVRewardAdShowDelegate来得到激励信息（MVRewardAdInfo），可以通过`- (void)onVideoAdDismissed:(nullable NSString *)unitId withConverted:(BOOL)converted withRewardInfo:(nullable MVRewardAdInfo *)rewardInfo;`中的MVRewardAdInfo来奖励用户
+
+* **Sample：**
+```
+//Load Video
+- (IBAction)loadVideoButtonAction:(id)sender
+{
+    [self log:@"Reward video is loading"];
+    
+    [[MVRewardAdManager sharedInstance] loadVideo:KRewardUnitID delegate:self];
+}
+
+//Check isReady before you show a reward video
+    if ([[MVRewardAdManager sharedInstance] isVideoReadyToPlay:KRewardUnitID]) {
+        [self log:@"Show reward video ad"];
+        
+//Show Video
+        [[MVRewardAdManager sharedInstance] showVideo:KRewardUnitID withRewardId:KRewardID delegate:self viewController:self];
+    }
+    else {
+        //We will help you to load automatically when isReady is NO
+        
+        [self log:[NSString stringWithFormat:@"No ad to show"]];
+    }
+
+```
