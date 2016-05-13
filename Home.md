@@ -6,9 +6,11 @@ Welcome to the IOS_M_SDK_1.3.0 wiki!
 The "M" version of MobvistaSDK.
     
 ## SDK功能简介
-* 1.native接入形式，即通过sdk的接口获取数据并且由开发者自行选择如何显示广告
-* 2.appwall接入形式，开发者不用关心如何展示广告，只需要提供appwall的入口，点击之后直接进入广告墙的展示
-* 3.聚合FaceBook广告功能
+* 1.Native接入形式，即通过sdk的接口获取数据并且由开发者自行选择如何显示广告
+* 2.Appwall接入形式，开发者不用关心如何展示广告，只需要提供appwall的入口，点击之后直接进入广告墙的展示
+* 3.聚合FaceBook的native广告
+* 4.聚合Applovin视频广告，NativeX视频广告
+* 5.RewardVideo接入形式,提供激励性的视频展示，会全屏展示视频广告，在播放结束后通知开发者奖励的内容
 * **4.sdk最低支持iOS 7**
 * 5.经测试，植入我们SDK包大概增加1MB左右的大小。同时植入FBAudienceNetwork SDK和我们SDK，包大概增加2MB左右的大小
 
@@ -29,6 +31,14 @@ The "M" version of MobvistaSDK.
 * FBAudienceNetwork.framework （如果不需要展示Facebook广告可不添加）
 * CoreMotion.framework（如果不需要展示Facebook广告可不添加）
 * AVFoundation.framework（如果不需要展示Facebook广告可不添加）
+* CoreMedia.framework（如果不需要展示Facebook广告可不添加）
+
+* CoreMedia.framework（如果不需要展示Facebook广告可不添加）
+* CoreMedia.framework（如果不需要展示Facebook广告可不添加）
+* CoreMedia.framework（如果不需要展示Facebook广告可不添加）
+* CoreMedia.framework（如果不需要展示Facebook广告可不添加）
+* CoreMedia.framework（如果不需要展示Facebook广告可不添加）
+* CoreMedia.framework（如果不需要展示Facebook广告可不添加）
 * CoreMedia.framework（如果不需要展示Facebook广告可不添加）
 
 **注：Facebook广告集成教程：https://developers.facebook.com/docs/audience-network/getting-started?locale=zh_CN**
