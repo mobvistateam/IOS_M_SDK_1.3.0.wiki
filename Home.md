@@ -11,8 +11,9 @@ The "M" version of MobvistaSDK.
 * 3.聚合FaceBook的native广告
 * 4.聚合Applovin视频广告，NativeX视频广告
 * 5.RewardVideo接入形式,提供激励性的视频展示，会全屏展示视频广告，在播放结束后通知开发者奖励的内容
-* **4.sdk最低支持iOS 7**
-* 5.经测试，植入我们SDK包大概增加1MB左右的大小。同时植入FBAudienceNetwork SDK和我们SDK，包大概增加2MB左右的大小
+* **6.sdk最低支持iOS 7**
+* 7.经测试，植入我们SDK包大概增加1MB左右的大小。同时植入FBAudienceNetwork SDK和我们SDK，包大概增加1.7MB左右的大小。
+* 8.经测试，植入Applovin SDK和我们SDK，包大概增加1.4MB左右的大小,同时植入NativeX SDK和我们SDK，包大概增加1.4MB左右的大小。
 
 
 ## 接入前的准备
