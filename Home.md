@@ -42,7 +42,6 @@ The "M" version of MobvistaSDK.
 * MessageUI.framework（如果不需要展示NativeX广告可不添加）
 * CoreMedia.framework（如果不需要展示NativeX广告可不添加）
 **Applovin需要特殊添加的**
-* CoreMedia.framework（如果不需要展示NativeX广告可不添加）
 
 **注：Facebook广告集成教程：https://developers.facebook.com/docs/audience-network/getting-started?locale=zh_CN**
 
