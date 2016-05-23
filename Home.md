@@ -73,23 +73,34 @@ The "M" version of MobvistaSDK.
               presentingViewController:(nullable UIViewController *)viewController;`<br/>
 第二种方式：`- (nonnull instancetype)initWithUnitID:(nonnull NSString *)unitId
                          fbPlacementId:(nullable NSString *)fbPlacementId
-                    forNumAdsRequested:(NSUInteger)numAdsRequested
                     supportedTemplates:(nullable NSArray *)templates
                         autoCacheImage:(BOOL)autoCacheImage
-              presentingViewController:(nullable UIViewController *)viewController;
+                            adCategory:(MVAdCategory)adCategory
+              presentingViewController:(nullable UIViewController *)viewController
+;
 ;`<br/>
 第三种方式：`- (nonnull instancetype)initWithUnitID:(nonnull NSString *)unitId
                          fbPlacementId:(nullable NSString *)fbPlacementId
-                  forNumframeRequested:(NSUInteger)numFramesRequested
+                              frameNum:(NSUInteger)frameNum
                     supportedTemplates:(nullable NSArray *)templates
                         autoCacheImage:(BOOL)autoCacheImage
+                            adCategory:(MVAdCategory)adCategory
               presentingViewController:(nullable UIViewController *)viewController;`<br/>
 这三个方式中的其中一个方式初始化，使用第二种和第三种时应增加头文件`#import <MVSDK/MVTemplate.h>`，用类方法创建模板，如果创建多个，可以把所有的模板放在一个数组中，把数组放进对应的参数里面，并设置MVNativeAdManager的delegate,然后通过`- (void)loadAds`加载数据，最后由delegate的回调来得到结果，具体使用请看下面的Sample。
 * 4.
 通过MVSDK的 <br/>
 第一种方式：`- (void)preloadNativeAdsWithUnitId:(nonnull NSString *)unitId fbPlacementId:(nullable NSString *)fbPlacementId forNumAdsRequested:(NSUInteger)numAdsRequested;`<br/>
-第二种方式：`- (void)preloadNativeAdsWithUnitId:(nonnull NSString *)unitId fbPlacementId:(nullable NSString *)fbPlacementId supportedTemplates:(nullable NSArray *)templates autoCacheImage:(BOOL)autoCacheImage;`<br/>
-第三种方式：`- (void)preloadNativeFramesWithUnitId:(nonnull NSString *)unitId fbPlacementId:(nullable NSString *)fbPlacementId supportedFrameTemplates:(nullable NSArray *)templates  autoCacheImage:(BOOL)autoCacheImage frameNum:(NSUInteger)frameNum;`<br/>
+第二种方式：`- (void)preloadNativeAdsWithUnitId:(nonnull NSString *)unitId
+                     fbPlacementId:(nullable NSString *)fbPlacementId
+                supportedTemplates:(nullable NSArray *)templates
+                    autoCacheImage:(BOOL)autoCacheImage
+                        adCategory:(MVAdCategory)adCategory;`<br/>
+第三种方式：`- (void)preloadNativeFramesWithUnitId:(nonnull NSString *)unitId
+                        fbPlacementId:(nullable NSString *)fbPlacementId
+              supportedFrameTemplates:(nullable NSArray *)templates
+                       autoCacheImage:(BOOL)autoCacheImage
+                           adCategory:(MVAdCategory)adCategory
+                             frameNum:(NSUInteger)frameNum;`<br/>
 这三个方式中的其中一个方式预加载数据，使用第二种和第三种时应增加头文件`#import <MVSDK/MVTemplate.h>`，用类方法创建模板，如果创建多个，可以把所有的模板放在一个数组中，并把数组放进对应的参数里面，具体使用请看下面的Sample。
 * 5.得到广告后，通过`- (void)registerViewForInteraction:(nonnull UIView *)view withCampaign:(nonnull MVCampaign )campaign`方法来注册广告显示的view到SDK，后续用户在点击这个view的时候会直接跳转广告展示。也可以通过`- (void)registerViewForInteraction:(nonnull UIView *)view withClickableViews:(nonnull NSArray *)clickableViews withCampaign:(nonnull MVCampaign *)campaign`绑定多个可点击的view。
 * 6.如果需要将view解除和广告的绑定，则调用`- (void)unregisterView:(nonnull UIView *)view`方法
@@ -105,14 +116,14 @@ adManager.delegate = self;
 MVTemplate *template1 = [MVTemplate templateWithType:MVAD_TEMPLATE_BIG_IMAGE adsNum:1];
 MVTemplate *template2 = [MVTemplate templateWithType:MVAD_TEMPLATE_ONLY_ICON adsNum:10];
 NSArray *temArr = @[template1, template2];
-MVNativeAdManager *adManager = [[MVNativeAdManager alloc] initWithUnitID:unit_native fbPlacementId:fb_id forNumAdsRequested:10 supportedTemplates:temArr autoCacheImage:YES presentingViewController:self];
+MVNativeAdManager *adManager = [[MVNativeAdManager alloc] initWithUnitID:unit_native fbPlacementId:fb_id supportedTemplates:temArr autoCacheImage:YES adCategory:0 presentingViewController:self];
 adManager.delegate = self;
 
 //初始化MVNativeAdManager方法3    轮播
 MVTemplate *template1 = [MVTemplate templateWithType:MVAD_TEMPLATE_BIG_IMAGE adsNum:1];
 MVTemplate *template2 = [MVTemplate templateWithType:MVAD_TEMPLATE_ONLY_ICON adsNum:10];
 NSArray *temArr = @[template1, template2];
-MVNativeAdManager *adManager = [[MVNativeAdManager alloc] initWithUnitID:unit_native fbPlacementId:fb_id forNumframeRequested:10 supportedTemplates:temArr autoCacheImage:YES presentingViewController:self];
+MVNativeAdManager *adManager = [[MVNativeAdManager alloc] initWithUnitID:unit_native fbPlacementId:fb_id frameNum:2 supportedTemplates:temArr autoCacheImage:YES adCategory:0 presentingViewController:self];
 adManager.delegate = self;
 
 //预加载广告方法1    基础用法
@@ -122,13 +133,13 @@ adManager.delegate = self;
 MVTemplate *template1 = [MVTemplate templateWithType:MVAD_TEMPLATE_BIG_IMAGE adsNum:1];
 MVTemplate *template2 = [MVTemplate templateWithType:MVAD_TEMPLATE_ONLY_ICON adsNum:10];
 NSArray *temArr = @[template1, template2];
-[[MVSDK sharedInstance] preloadNativeAdsWithUnitId:unit_native fbPlacementId:fb_id supportedTemplates:temArr autoCacheImage:YES];
+[[MVSDK sharedInstance] preloadNativeAdsWithUnitId:unit_native fbPlacementId:fb_id supportedTemplates:temArr autoCacheImage:YES adCategory:0];
 
 //预加载广告方法3    轮播
 MVTemplate *template1 = [MVTemplate templateWithType:MVAD_TEMPLATE_BIG_IMAGE adsNum:1];
 MVTemplate *template2 = [MVTemplate templateWithType:MVAD_TEMPLATE_ONLY_ICON adsNum:10];
 NSArray *temArr = @[template1, template2];
-[[MVSDK sharedInstance] preloadNativeFramesWithUnitId:unit_native fbPlacementId:fb_id supportedFrameTemplates:temArr autoCacheImage:YES frameNum:3];
+[[MVSDK sharedInstance] preloadNativeFramesWithUnitId:unit_native fbPlacementId:fb_id supportedFrameTemplates:temArr autoCacheImage:YES adCategory:0 frameNum:10];
 注意：轮播广告必须实现的代理
 1）Native load Frame 成功回调后需要调用setDataList方法(把数据加载到MVNativeScrollView)：
 - (void)nativeFramesLoaded:(NSArray *)nativeFrames
