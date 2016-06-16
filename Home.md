@@ -174,8 +174,9 @@ NSArray *temArr = @[template1, template2];
 * 3.初始化MVWallAdManager
 * 4.可以通过MVSDK的`- (void)preloadAppWallAdsWithUnitId:(nonnull NSString *)unitId`方法来预加载数据，提高数据显示速度。
 * 5.通过MVWallAdManager的`- (void)loadWallIconToView:(nonnull UIView *)view withIconImage:(nonnull UIImage *)image`的方法设置广告墙的入口。传过来的view可以是一个空view，由SDK来添加入口图片和小红点。开发者也可以将传过来的view其中的subview指定tag，从而让SDK替换其图片和控制小红点。例如：将view其中一个子subview的tag设置为TAG_IMAGEVIEW，SDK将认为此view为入口图片的view，将在程序运行时替换其图片，如果将view其中另外一个子subview的tag设置为TAG_REDVIEW，SDK将认为此view为小红点的view，将在程序运行时依据小红点的规则控制其显隐。第一种方法较为简单方便，第二种方法更加灵活。
-* 6.广告墙的样式可通过一系列API进行一定程度上的定制。
-* 7.如果MVWallAdManager在程序中作为临时变量创建，当墙的入口加载到view中之后，当前MVWallAdManager占用的内存将随着view的销毁而销毁。如果MVWallAdManager是作为全局变量创建，墙的入口加载到view中之后，MVWallAdManager的retain count加1，则view销毁后，MVWallAdManager的retain count减1。
+* 6.如果不想通过设置入口图片的方式调appwall，也可以通过`- (void)showAppWall`方法直接调出appwall。
+* 7.广告墙的样式可通过一系列API进行一定程度上的定制。
+* 8.如果MVWallAdManager在程序中作为临时变量创建，当墙的入口加载到view中之后，当前MVWallAdManager占用的内存将随着view的销毁而销毁。如果MVWallAdManager是作为全局变量创建，墙的入口加载到view中之后，MVWallAdManager的retain count加1，则view销毁后，MVWallAdManager的retain count减1。
 
 * **Sample：**
 ```
